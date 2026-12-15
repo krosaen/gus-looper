@@ -1,0 +1,115 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Gus Looper • Studio</title><link rel=manifest href="app.webmanifest"><link rel=apple-touch-icon href="icon.png"><meta name=theme-color content="#101113">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101113;color:#f3f4f5;font:14px system-ui,sans-serif;--green:#acfa94;--line:#343538;color-scheme:dark}main,header>div{width:min(1200px,94%);margin:auto}header{border-bottom:1px solid #292a2c}header>div,.row,button,.controls,.side,.tools{display:flex;align-items:center;gap:10px}header>div{height:72px}strong{font-size:22px;letter-spacing:-1px}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}#logo{width:37px;height:38px;color:var(--green);stroke-width:3.6}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid var(--line);background:#232427;border-radius:8px;padding:10px 15px;font-weight:550;font-size:13px;justify-content:center}button:hover,select:hover{filter:brightness(1.22);border-color:#777}button:active{transform:scale(.97)}.plain{background:transparent;border-color:transparent;color:#aaaeb5;padding:6px}.push{margin-left:auto}.primary,.on{background:var(--green);color:#101410;border-color:transparent}.title{margin:30px 0 21px;flex-wrap:wrap}h1{font-size:30px;letter-spacing:-1.2px;margin:0}section{border:1px solid var(--line);border-radius:14px;background:#1b1c1f;overflow:hidden}.controls{padding:16px 21px;gap:16px;flex-wrap:wrap}.controls button{width:42px;height:42px;padding:0}.controls svg{width:21px;height:21px}.controls button:first-child svg,#stop svg{fill:currentColor}small,.mono,output{font:600 11px ui-monospace,monospace;letter-spacing:1px;color:#9a9da6;text-transform:uppercase}.read{border-left:1px solid #393a3e;padding-left:22px;margin-left:4px}output,#tempo{display:block;font:18px monospace;color:var(--green)}#tempo{width:64px;background:none;color:white;border:none;padding:0}.track,.ruler{display:grid;grid-template-columns:255px 1fr;border-top:1px solid var(--line)}.ruler{background:#161719}.ruler>small{padding:13px 20px}.scale{display:flex;cursor:pointer}.scale small{width:25%;padding:12px;border-left:1px solid var(--line)}.side{padding:15px 14px;border-left:3px solid transparent;cursor:pointer}.selected .side{background:#26272b;border-color:var(--c)}.badge{display:grid;place-items:center;width:39px;height:39px;border-radius:10px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}.badge svg{width:23px;height:23px}.detail{flex:1;min-width:0}.name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;margin-bottom:8px}.tools{gap:5px}.tools button{width:24px;height:21px;border-radius:4px;padding:0;font:600 11px monospace}.tools .on{background:var(--c)}input[type=range]{min-width:0;width:90px;accent-color:var(--c,var(--green));height:4px;cursor:pointer}.lane{background:repeating-linear-gradient(90deg,#ffffff09 0 1px,transparent 1px 6.25%),repeating-linear-gradient(90deg,#ffffff0e 0 1px,transparent 1px 25%),#141517;padding:9px 0;cursor:pointer}canvas{width:100%;height:66px;display:block;border-radius:6px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 48%,transparent)}.selected canvas{border-color:var(--c)}#board{position:relative;margin-right:18px}#head{position:absolute;top:4px;bottom:0;width:2px;background:white;pointer-events:none}#head:before{content:'';position:absolute;left:-5px;border:6px solid transparent;border-top:9px solid white}.dim canvas{opacity:.24}#editor{margin:20px 0;padding:21px}.pads{display:grid;grid-template-columns:repeat(16,1fr);gap:6px;margin-top:20px}.pads button{background:#303135;height:50px;padding:0;color:#999;border-radius:6px}.pads button:nth-child(4n+1){margin-left:5px;background:#414247}.pads button.hit{background:var(--c);color:#171717}.pads button.now{outline:2px solid white;outline-offset:2px}.wrap{flex-wrap:wrap}dialog{background:#202124;color:white;border:1px solid #444;border-radius:14px;width:min(420px,94%)}dialog::backdrop{background:#000a}dialog button{margin:10px 0;width:100%}dialog input{width:100%;padding:10px}#record svg{color:#ff767d}#editor b{color:var(--c)}#editor input{width:100%}label{flex:1}p{color:#b4b6bd}
+@media(max-width:760px){.track,.ruler{grid-template-columns:150px 1fr}.side{padding:10px 5px}.badge,.master{display:none}.controls{gap:6px;padding:10px}.read{padding-left:7px}.pads{grid-template-columns:repeat(8,1fr)}.title .push{margin-left:0;flex-wrap:wrap;gap:5px}.title button{padding:8px;gap:4px}.title>div:first-child{width:100%}button,select{padding:9px}#board{margin-right:6px}#editor{padding:12px}h1{font-size:24px}}
+@media(pointer:coarse){button{min-height:44px}.tools button{width:37px;min-height:36px}.tools input{flex:1;height:24px}.pads{grid-template-columns:repeat(8,1fr)}.side{padding:10px}.pads button{height:56px}}@media(max-width:520px){header button{padding:7px;font-size:12px}strong{font-size:16px}header>div{gap:4px}}#saved{font-size:12px;text-align:right}body[aria-busy=true] main{opacity:.3}</style>
+<header><div><svg id=logo viewBox="0 0 36 36"><path d="M3 15v6m6-12v18m6-23v28m6-21v14m6-18v22m6-14v6"/></svg><strong>Gus Looper</strong><button id=projects class=push>Project</button><button id=exportBtn data-i=download>Export WAV</button></div></header>
+<main><div class="row title"><div class=row><h1 id=project>Midnight Groove</h1><button class=plain id=rename data-i=pen title="Rename project"></button></div><div class="row push"><button id=record data-i=mic>Record</button><button id=upload data-i=up>Import</button><button id=add class=primary data-i=plus>Add track</button></div></div>
+<section><div class=controls><button class=primary id=play title="Play or pause (Space)"></button><button id=stop data-i=stop title=Stop></button><button id=loop class="plain" data-i=loop title="Toggle loop" style="color:var(--green)"></button><div class=read><small>Tempo</small><div class=row><input id=tempo type=number min=50 max=200 value=96 aria-label=BPM><small>BPM</small></div></div><div class=read><small>Position</small><output id=pos>01.01.01</output></div><div class="row push master"><small>Master</small><span id=speaker></span><input type=range id=master value=75 aria-label="Master volume"></div></div>
+<div id=board><div class=ruler><small id=count></small><div class=scale id=scale><small>1</small><small>2</small><small>3</small><small>4</small></div></div><div id=tracks></div><div id=head></div></div></section>
+<p id=saved role=status></p><section id=editor></section></main><dialog id=modal></dialog><input hidden type=file accept="audio/*" id=file>
+<script>
+const stopButton=document.getElementById("stop");const paths={play:'M6 4v16l14-8Z',pause:'M6 4h4v16H6zM14 4h4v16h-4z',stop:'M5 5h14v14H5z',loop:'M17 2l4 4-4 4M21 6H7a4 4 0 0 0-4 4v2m4 10-4-4 4-4m-4 4h14a4 4 0 0 0 4-4v-2',download:'M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6',up:'M12 15V3m-5 5 5-5 5 5M3 15v6h18v-6',mic:'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4',plus:'M4 12h16M12 4v16',pen:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4',speaker:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14',Kick:'M2 12h4l3-9 5 18 3-9h5',Snare:'M3 7q9-7 18 0v10q-9 7-18 0zM3 7q9 7 18 0M8 11v8m8-8v8','Hi-hat':'M3 9q9-5 18 0H3m0 4h18M12 4v17',Bass:'M2 12Q7-5 12 12t10 0',Keys:'M2 5h20v14H2zM8 5v14m8-14v14M6 5v8h3V5m6 0v8h3V5',Audio:'M3 10v4m5-9v14m5-17v20m5-15v10m4-7v4',trash:'M3 6h18M9 3h6M6 6l1 15h10l1-15M10 10v7m4-7v7'};
+const icon=k=>'<svg viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
+document.querySelectorAll('[data-i]').forEach(b=>b.prepend(...new DOMParser().parseFromString(icon(b.dataset.i),'text/html').body.childNodes))
+speaker.innerHTML=icon('speaker')
+const ctx=new AudioContext(),out=ctx.createGain(),rate=24000,colors=['#b49aff','#ff9879','#69dfce','#f2ce70','#82baff','#fb91c4'],types=['Kick','Snare','Hi-hat','Bass','Keys'];
+out.connect(ctx.destination);master.oninput=()=>out.gain.value=master.value/100;master.oninput()
+let list=[],sel,serial=0,bpm=96,running=false,repeat=true,offset=0,start=0;
+const duration=()=>960/bpm,phase=()=>running?(ctx.currentTime-start)/duration():offset,active=t=>!t.mute&&(!list.some(x=>x.solo)||t.solo)
+function create(kind,steps=[],audio=null,name=kind){
+let t={kind,name,audio,from:0,to:1,vol:.78,c:colors[serial++%6],steps:Array.from({length:16},(_,i)=>steps.includes(i)?1:0),gain:ctx.createGain()}
+t.gain.connect(out);list.push(t);sel=t;render(t);return t}
+function render(t){
+let n=Math.round(duration()*rate),data=t.data=new Float32Array(n)
+if(t.audio){
+let a=t.audio,l=Math.floor(t.from*a.length),r=Math.max(l+1,Math.floor(t.to*a.length))
+for(let i=0;i<n;i++){let j=l+Math.floor(i*a.sampleRate/rate)%(r-l);for(let c=0;c<a.numberOfChannels;c++)data[i]+=a.getChannelData(c)[j]/a.numberOfChannels}
+}else for(let s=0;s<64;s++){
+let note=t.steps[s%16];if(!note)continue
+let k=t.kind,f=[0,55,65.406,73.416,82.407,98,110][note],p=Math.round(s*n/64),prev=0
+for(let j=0;j<rate*.65&&p+j<n;j++){
+let x=j/rate,w=6.283185*x*f,z=Math.random()*2-1,v
+if(k==='Kick')v=.82*Math.sin(300*x+25*(1-Math.exp(-40*x)))*Math.exp(-12*x)
+if(k==='Snare')v=(.52*z+.26*Math.sin(1150*x))*Math.exp(-19*x)
+if(k==='Hi-hat')v=.18*(z-prev)*Math.exp(-48*x)
+if(k==='Bass')v=.42*(Math.sin(w)+.35*Math.sin(2*w))*Math.exp(-7*x)
+if(k==='Keys')v=.25*(Math.sin(w*4)+.5*Math.sin(w*8)+.32*Math.sin(w*12))*Math.exp(-5*x)
+prev=z;data[p+j]+=v*Math.min(1,x*500)
+}}
+let b=t.buf=ctx.createBuffer(1,n,rate);b.copyToChannel(data,0)
+if(running)launch(t)}
+function launch(t){t.src?.stop();let s=t.src=ctx.createBufferSource();s.buffer=t.buf;s.loop=repeat;s.connect(t.gain);s.start(0,phase()%1*t.buf.duration)}
+function transport(go,at=phase()%1){list.forEach(t=>t.src?.stop());offset=at;running=go;if(go){ctx.resume();start=ctx.currentTime-at*duration();list.forEach(launch)}play.innerHTML=icon(go?'pause':'play')}
+play.onclick=()=>transport(!running);stopButton.onclick=()=>transport(false,0);stopButton.onclick()
+loop.onclick=()=>{repeat=!repeat;loop.style.color=repeat?'var(--green)':'#888';transport(running)}
+tempo.onchange=()=>{let a=phase()%1,g=running;transport(false,a);tempo.value=bpm=Math.min(200,Math.max(50,+tempo.value));list.forEach(render);draw();transport(g,a)}
+function waves(t,el){
+let g=el.getContext('2d'),a=t.data;g.fillStyle=t.c
+for(let x=0;x<1800;x+=4){let peak=0;for(let j=Math.floor(x*a.length/1800);j<(x+4)*a.length/1800;j++)peak=Math.max(peak,Math.abs(a[j]||0));let h=Math.min(58,Math.pow(peak,.65)*78);g.fillRect(x,64-h,2,2*h+2)}}
+function draw(){
+tracks.replaceChildren();count.textContent='Tracks ('+list.length+')'
+list.forEach(t=>{
+let el=document.createElement('div');tracks.append(el);el.style.setProperty('--c',t.c);el.className='track'+(sel===t?' selected':'')+(active(t)?'':' dim')
+el.innerHTML='<div class=side><div class=badge>'+icon(t.kind)+'</div><div class=detail><div class=name></div><div class=tools><button title=Mute>M</button><button title=Solo>S</button><input type=range aria-label="Track volume"></div></div></div><div class=lane><canvas width=1800 height=128></canvas></div>'
+el.querySelector('.name').textContent=t.name;el.onclick=()=>{sel=t;draw()}
+el.querySelector('.tools').onclick=e=>e.stopPropagation()
+el.querySelectorAll('button').forEach((b,i)=>{let key=i?'solo':'mute';b.classList.toggle('on',!!t[key]);b.onclick=()=>{t[key]=!t[key];draw()}})
+let v=el.querySelector('input');v.value=t.vol*100;let mix=()=>t.gain.gain.value=active(t)?t.vol:0;mix();v.oninput=()=>{t.vol=v.value/100;mix()};waves(t,el.querySelector('canvas'))
+});edit()}
+function edit(){
+let t=sel;if(!t){editor.innerHTML='Add a track to start looping.';return}
+editor.style.setProperty('--c',t.c)
+editor.innerHTML='<div class="row wrap"><b></b><small>'+(t.audio?'Sample range':'Step sequencer')+'</small><button class="plain push" id=change title="Rename track">'+icon('pen')+'</button><button class=plain id=removeTrack title="Delete track">'+icon('trash')+'</button></div>'
+editor.querySelector('b').textContent=t.name
+change.onclick=()=>{t.name=prompt('Track name',t.name)?.trim()||t.name;draw()}
+removeTrack.onclick=()=>{if(confirm('Delete '+t.name+'?')){t.src?.stop();t.gain.disconnect();list.splice(list.indexOf(t),1);sel=list[0];draw()}}
+if(t.audio){
+let row=document.createElement('div');row.className='row';editor.append(row)
+for(let key of ['from','to']){
+let label=document.createElement('label');row.append(label);label.innerHTML=key+' <span></span><input type=range min=0 max=10000>'
+let v=label.querySelector('input');v.value=t[key]*10000
+v.oninput=()=>{v.value=key==='from'?Math.min(+v.value,t.to*10000-1):Math.max(+v.value,t.from*10000+1);t[key]=v.value/10000;label.querySelector('span').textContent=(t[key]*t.audio.duration).toFixed(2)+'s'};v.oninput();v.onchange=()=>{render(t);draw()}
+}return}
+let row=document.createElement('div');row.className='pads';editor.append(row)
+let melodic=['Keys','Bass'].includes(t.kind)
+t.steps.forEach((n,i)=>{let b=document.createElement('button');row.append(b);b.textContent=n&&melodic?['','A','C','D','E','G','A⁺'][n]:i+1;b.className=n?'hit':'';b.onclick=()=>{t.steps[i]=melodic?(n+1)%7:1-n;render(t);draw()}})
+let foot=document.createElement('div');foot.className='row';foot.innerHTML='<small>'+(melodic?'Tap to cycle notes':'1 bar × 4 repeats')+'</small><button class="plain push">Clear steps</button>';editor.append(foot);foot.lastChild.onclick=()=>{t.steps.fill(0);render(t);draw()}
+}
+rename.onclick=()=>project.textContent=prompt('Project name',project.textContent)?.trim()||project.textContent
+add.onclick=()=>{modal.innerHTML='<h2>Add instrument</h2>';for(let k of types){let b=document.createElement('button');b.innerHTML=icon(k)+k;b.onclick=()=>{create(k);draw();modal.close()};modal.append(b)}modal.insertAdjacentHTML('beforeend','<form method=dialog><button>Cancel</button></form>');modal.showModal()}
+upload.onclick=()=>file.click()
+async function loadAudio(blob,name){try{let a=await ctx.decodeAudioData(await blob.arrayBuffer());create('Audio',[],a,name);draw()}catch{alert('Unable to decode this recording. Try WAV or MP3.')}}
+file.onchange=()=>{let f=file.files[0];if(f)loadAudio(f,f.name);file.value=''}
+let rec
+record.onclick=async()=>{
+if(rec?.state==='recording'){rec.stop();return}
+record.disabled=true
+let stream
+try{stream=await navigator.mediaDevices.getUserMedia({audio:true});let chunks=[],r=rec=new MediaRecorder(stream)
+r.ondataavailable=e=>chunks.push(e.data)
+r.onstop=()=>{stream.getTracks().forEach(t=>t.stop());record.innerHTML=icon('mic')+'Record';loadAudio(new Blob(chunks,{type:r.mimeType}),'Voice')}
+r.start();record.innerHTML=icon('stop')+'Finish take'
+}catch{stream?.getTracks().forEach(t=>t.stop());alert('Microphone unavailable. Allow microphone access on localhost or HTTPS.')}finally{record.disabled=false}}
+exportBtn.onclick=()=>{
+let n=Math.round(duration()*rate),a=new ArrayBuffer(44+2*n),v=new DataView(a),put=(i,x)=>v.setUint32(i,x,true)
+for(let [i,s] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])for(let j=0;j<s.length;j++)v.setUint8(i+j,s.charCodeAt(j))
+put(4,36+2*n);put(16,16);put(20,65537);put(24,rate);put(28,rate*2);put(32,16*65536+2);put(40,n*2)
+let sources=list.filter(active)
+for(let i=0;i<n;i++){let x=0;for(let t of sources)x+=t.data[i]*t.vol;v.setInt16(44+2*i,32767*Math.max(-1,Math.min(1,x*master.value/100)),true)}
+let link=document.createElement('a');link.download=project.textContent+'.wav';link.href=URL.createObjectURL(new Blob([a],{type:'audio/wav'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
+scale.onclick=e=>transport(running,(e.clientX-scale.getBoundingClientRect().left)/scale.clientWidth)
+document.onkeydown=e=>{if(e.code==='Space'&&!modal.open&&e.target.tagName!=='INPUT'){e.preventDefault();play.click()}}
+function tick(){
+if(!repeat&&phase()>=1)stopButton.click()
+let p=phase()%1,s=Math.floor(p*64)
+head.style.left=scale.offsetLeft+p*scale.clientWidth+'px'
+pos.value=[s>>4,s>>2&3,s&3].map(i=>'0'+(i+1)).join('.')
+editor.querySelectorAll('.pads button').forEach((b,i)=>b.classList.toggle('now',running&&i===s%16))
+requestAnimationFrame(tick)}
+let first=create('Kick',[0,4,8,10,12],null,'Deep Kick')
+create('Snare',[4,12],null,'Snare')
+create('Hi-hat',[0,2,4,6,8,10,12,14],null,'Closed Hat')
+let bass=create('Bass',[],null,'Synth Bass');bass.steps=[1,0,0,1,0,0,2,0,3,0,1,0,0,4,0,5];render(bass)
+sel=first;draw();tick()
+</script><script src="save.js"></script></html>
